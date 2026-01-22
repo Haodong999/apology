@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>给我唯一的老婆</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: white;
+  text-align: center;
+  font-family: "Microsoft YaHei";
+  overflow: hidden;
+}
+video {
+  width: 100vw;
+  height: 60vh;
+  object-fit: cover;
+}
+.avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 3px solid pink;
+  margin-top: 8px;
+}
+button {
+  padding: 12px 28px;
+  font-size: 18px;
+  margin: 10px;
+  border-radius: 25px;
+  border: none;
+}
+.yes { background: pink; }
+.no { background: #ff4d4d; color: white; }
+
+#text {
+  font-size: 24px;
+  margin-top: 10px;
+  color: #ffb6c1;
+}
+
+#black {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: black;
+  z-index: 10;
+  font-size: 28px;
+  padding-top: 40vh;
+}
+</style>
+</head>
+
+<body>
+
+<div id="black">我真的快撑不住了……</div>
+
+<video id="video" autoplay muted playsinline>
+  <source src="kneel.mp4">
+</video>
+
+<img src="avatar.jpg" class="avatar">
+
+<div id="buttons">
+  <button class="yes" onclick="agree()">同意</button>
+  <button class="no" id="noBtn" onclick="disagree()">不同意</button>
+</div>
+
+<div id="text"></div>
+
+<audio id="main" autoplay><source src="voice_main.mp3"></audio>
+<audio id="yesSound"><source src="voice_yes.mp3"></audio>
+<audio id="noSound"><source src="voice_no.mp3"></audio>
+<audio id="cry"><source src="cry.mp3"></audio>
+<audio id="heartbreak"><source src="heartbreak.mp3"></audio>
+<audio id="bgm" loop><source src="bgm.mp3"></audio>
+
+<script>
+let noCount = 0;
+
+function agree(){
+  if(confirm("真的原谅我吗？")){
+    document.body.innerHTML =
+      "<h1 style='margin-top:40vh;color:pink'>我爱你 ❤️</h1>";
+    document.getElementById("yesSound").play();
+  }
+}
+
+function disagree(){
+  noCount++;
+  document.getElementById("noSound").play();
+
+  let msgs = [
+    "老婆我错了 🥺",
+    "我真的不该 😭",
+    "我跪着道歉行吗 🙏",
+    "我一辈子只要你 💔",
+    "求你别不要我 😢",
+    "我离不开你了…",
+    "我真的要崩溃了",
+    "没有你我不行",
+    "我什么都答应你",
+    "求你别点这个了"
+  ];
+
+  document.getElementById("text").innerText =
+    msgs[Math.min(noCount-1, msgs.length-1)];
+
+  if(noCount === 5){
+    document.getElementById("black").style.display = "block";
+    document.getElementById("cry").play();
+  }
+
+  if(noCount >= 10){
+    document.getElementById("heartbreak").play();
+    document.getElementById("noBtn").disabled = true;
+    document.getElementById("noBtn").innerText = "已经没有这个选项了";
+    document.getElementById("noBtn").style.background = "#555";
+    document.getElementById("text").innerText =
+      "我真的撑不住了…只剩一个选择了";
+  }
+}
+
+document.body.addEventListener("click", ()=>{
+  document.getElementById("bgm").play();
+  document.getElementById("main").play();
+  document.getElementById("video").play();
+});
+</script>
+
+</body>
+</html>
